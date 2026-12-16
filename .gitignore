@@ -15,3 +15,6 @@ riderModule.iml
 DisBot.DiscordBot/obj
 /_ReSharper.Caches/
 Docker/.env
+config.yml
+.env
+.*

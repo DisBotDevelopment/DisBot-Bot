@@ -1,0 +1,13 @@
+{
+  "scripts": {
+    "typecheck": "bun check"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "install": "^0.13.0",
+    "postcss": "^8.5.35",
+    "postcss-cli": "^12.0.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0"
+  }
+}
