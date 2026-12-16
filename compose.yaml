@@ -1,0 +1,7 @@
+﻿services:
+  disbot.landingpage:
+    image: disbot.landingpage
+    build:
+      context: .
+      dockerfile: DisBot.LandingPage/Dockerfile
+
