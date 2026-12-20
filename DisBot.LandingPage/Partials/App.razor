@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark" style="color-scheme: dark">
 
 <head>
     <meta charset="utf-8"/>
@@ -9,7 +9,40 @@
     <link rel="stylesheet" href="@Assets["style.min.css"]"/>
     <link rel="stylesheet" href="@Assets["app.css"]"/>
     <link rel="stylesheet" href="@Assets["DisBot.LandingPage.styles.css"]"/>
-    <link rel="icon" href="@Assets["disbot.png"]"/>
+    <link rel="icon" href="@Assets["disbot.webp"]"/>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+    <meta name="theme-color" content="#000000"/>
+    <meta name="description"
+          content="DisBot is a free and customizable Discord app with easy modules and unique features."/>
+    <meta name="keywords" content="Discord, Bot, App, Customizable, Free"/>
+    <meta name="author" content="DisBot Development Team"/>
+    <meta property="og:title" content="DisBot - Discord App"/>
+    <meta property="og:description"
+          content="Free and customizable with easy modules and unique features."/>
+    <meta property="og:image" content="/banner.png"/>
+    <meta property="og:url" content="https://disbot.app"/>
+    <meta property="og:type" content="website"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="DisBot - Discord App"/>
+    <meta name="twitter:description"
+          content="Free and customizable with easy modules and unique features."/>
+
+    @* Theme handling ported from next-themes (attribute="class", defaultTheme="dark", enableSystem) *@
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('theme') || 'dark';
+                var resolved = theme === 'system'
+                    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                    : theme;
+                var root = document.documentElement;
+                root.classList.remove('light', 'dark');
+                root.classList.add(resolved);
+                root.style.colorScheme = resolved;
+            } catch (e) {
+            }
+        })();
+    </script>
 
     <script src="@Assets["/_content/ShadcnBlazor/interop.js"]" defer></script>
     <script src="@Assets["/_content/ShadcnBlazor/scrollbar.js"]" defer></script>
@@ -18,7 +51,7 @@
     <HeadOutlet @rendermode="InteractiveServer"/>
 </head>
 
-<body>
+<body class="relative flex min-h-screen w-full flex-col justify-center scroll-smooth bg-background font-sans antialiased">
 <Routes @rendermode="InteractiveServer"/>
 <ReconnectModal/>
 <script src="@Assets["_framework/blazor.web.js"]"></script>

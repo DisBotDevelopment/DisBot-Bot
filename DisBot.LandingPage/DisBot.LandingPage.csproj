@@ -15,10 +15,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Folder Include="Components\"/>
-    </ItemGroup>
-
-    <ItemGroup>
         <PackageReference Include="ShadcnBlazor" Version="1.0.22"/>
         <PackageReference Include="ShadcnBlazor.Extras" Version="1.0.22"/>
     </ItemGroup>

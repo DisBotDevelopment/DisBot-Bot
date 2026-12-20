@@ -1,0 +1,36 @@
+@page "/discovery"
+
+<PageTitle>DisBot - Discord App</PageTitle>
+
+@* The server list came from https://api.disbot.app/v2/bot/discovery. Server-side functionality
+   is not part of the landing page, so the list stays empty and the empty state is shown. *@
+<div class="min-h-screen bg-background">
+    @* Header *@
+    <section class="border-b py-12 text-center">
+        <h1 class="font-heading text-4xl md:text-6xl">Discover Servers</h1>
+        <p class="mt-4 text-muted-foreground text-lg">
+            Find communities that match your interests and join instantly.
+        </p>
+
+        @* Search Bar *@
+        <div class="mt-6 flex justify-center">
+            <div class="flex w-full max-w-lg items-center rounded-full border px-4 py-2 shadow-xs bg-background">
+                <SearchIcon ClassName="w-5 h-5 text-muted-foreground mr-2"/>
+                <input type="text"
+                       placeholder="Search for servers..."
+                       @bind="_search"
+                       @bind:event="oninput"
+                       class="w-full bg-transparent outline-hidden text-sm"/>
+            </div>
+        </div>
+    </section>
+
+    @* Server Grid *@
+    <section class="container py-12">
+        <p class="text-center text-muted-foreground">No servers found.</p>
+    </section>
+</div>
+
+@code {
+    private string _search = "";
+}

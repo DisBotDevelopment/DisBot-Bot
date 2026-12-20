@@ -1,0 +1,42 @@
+@* Port of components/bento-features.tsx (Radix icons replaced with their Lucide counterparts) *@
+<div class="grid w-full auto-rows-[22rem] grid-cols-3 gap-4 grid-rows-7">
+    @foreach (var feature in Features)
+    {
+        <BentoCard @key="feature.Name"
+                   Icon="@feature.Icon"
+                   Name="@feature.Name"
+                   Description="@feature.Description"
+                   Href="@feature.Href"
+                   Cta="@feature.Cta"/>
+    }
+</div>
+
+@code {
+    private record Feature(string Icon, string Name, string Description, string Href, string Cta);
+
+    private static readonly Feature[] Features =
+    [
+        new("orbit", "Level", "Advance Level Module to make your server more active!", "https://doc.hub.xyzify.ing/s/disbot/doc/level-ovQLaZHB6x", "Learn more"),
+        new("rocket", "AutoPublish", "Automatically publish messages from one channel to another.", "https://doc.hub.xyzify.ing/s/disbot/doc/automations-BfSxfAzHhX", "Learn more"),
+        new("heart", "AutoReact", "Automatically react to messages with emojis.", "https://doc.hub.xyzify.ing/s/disbot/doc/automations-BfSxfAzHhX", "Learn more"),
+        new("shield-alert", "Permissions", "Change every Permission from all Interaction disbot do.", "https://doc.hub.xyzify.ing/s/disbot/doc/permissions-Ret8UkcEUn", "Learn more"),
+        new("user", "AutoRole", "Give roles to new members automatically.", "https://doc.hub.xyzify.ing/s/disbot/doc/automations-BfSxfAzHhX", "Learn more"),
+        new("sparkles", "Giveaways", "Host giveaways on your Server using DisBot", "https://doc.hub.xyzify.ing/s/disbot/doc/giveaway-aaiwOZf1Gf", "Learn more"),
+        new("message-circle", "Tickets", "Advanced support ticket system for your server.", "https://doc.hub.xyzify.ing/s/disbot/doc/tickets-2mWrLmYgMh", "Learn more"),
+        new("lock", "Moderation", "Kick, ban, mute, and manage your server with ease.", "https://doc.hub.xyzify.ing/s/disbot/doc/moderation-ZlXzxsFEmI", "Learn more"),
+        new("shield", "Security", "protect your server with verification nd invite logging.", "https://doc.hub.xyzify.ing/s/disbot/doc/security-7iyHoZGrAC", "Learn more"),
+        new("volume-2", "TempVoice", "DEVELOPMENT!", "#", "Learn more"),
+        new("bell", "Notifications", "Send YouTube, Twitch, and other notifications.", "https://doc.hub.xyzify.ing/s/disbot/doc/notification-y2HKL9cj53", "Learn more"),
+        new("file-text", "Message Templates", "Create reusable message templates.", "https://doc.hub.xyzify.ing/s/disbot/doc/message-templates-B0EecNjeOd", "Learn more"),
+        new("git-commit-horizontal", "Commands", "Customize Disbots /-Commands", "https://doc.hub.xyzify.ing/s/disbot/doc/commands-DiOQqcQ4Ih", "Learn more"),
+        new("info", "Information", "Get detailed info about members, channels, and roles.", "https://doc.hub.xyzify.ing/s/disbot/doc/info-WzZgnrUH97", "Learn more"),
+        new("star", "Welcome", "Send welcome messages to new members.", "https://doc.hub.xyzify.ing/s/disbot/doc/welcome-leave-o3TVio4UfX", "Learn more"),
+        new("log-out", "Leave", "Notify when members leave the server.", "https://doc.hub.xyzify.ing/s/disbot/doc/welcome-leave-o3TVio4UfX", "Learn more"),
+        new("clipboard", "Logging", "Track joins, leaves, bans and more.", "https://doc.hub.xyzify.ing/s/disbot/doc/logging-7K80mRMuER", "Learn more"),
+        new("backpack", "Backup", "Backup your server data and restore it when needed.", "https://doc.hub.xyzify.ing/s/disbot/doc/backups-TSvsiE8pBO", "Learn more"),
+        new("link", "Vanity", "Create free vanity urls to invite user to your server!", "https://doc.hub.xyzify.ing/s/disbot/doc/vanity-PrDLKeJra8", "Learn more"),
+        new("circle-question-mark", "Polls", "Create polls on your server using discord or disbots version!", "https://doc.hub.xyzify.ing/s/disbot/doc/polls-7Qy28S3mda", "Learn more"),
+        new("link", "Channel Link", "Link Channel between servers with this module.", "https://doc.hub.xyzify.ing/s/disbot/doc/channel-link-5nhx31RakS", "Learn more"),
+        new("ellipsis", "Many More Features", "Read more about Updates in our blog/discord", "/blog", "Learn more")
+    ];
+}

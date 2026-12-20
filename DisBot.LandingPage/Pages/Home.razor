@@ -1,173 +1,72 @@
 ﻿@page "/"
 
-@using LucideBlazor
-@using ShadcnBlazor.Accordions
-@using ShadcnBlazor.Collapsibles
+<PageTitle>DisBot - Discord App</PageTitle>
 
-<PageTitle>Home</PageTitle>
+<section class="space-y-6 pb-8 pt-6 md:pb-12 md:pt-10 lg:py-20">
+    <div class="container flex max-w-[64rem] flex-col items-center gap-4 text-center sm:mb-10 lg:mb-20 md:sm-20">
+        <ShineBorder ClassName="text-center capitalize bg-muted px-4 py-1.5 text-lg font-medium absolute"
+                     Color="@(["#00C2FF", "#FF5EBF", "#2C2C3D"])">
+            Introducing DisBot
+        </ShineBorder>
 
-<Accordion Type="AccordionType.Single" DefaultValue="item-1" ClassName="w-full p-4 max-w-md -space-y-1">
-    <AccordionItem Value="item-1"
-                   ClassName="overflow-hidden border bg-background first:rounded-t-lg last:rounded-b-lg last:border-b">
-        <AccordionTrigger ClassName="group px-4 py-3 hover:no-underline [&>svg]:hidden">
-            <div class="flex w-full items-center justify-between">
-                <span class="text-left">Getting Started</span>
-                <div class="relative size-4 shrink-0">
-                    <PlusIcon
-                        ClassName="absolute inset-0 size-4 text-muted-foreground transition-opacity duration-200 group-data-[state=open]:opacity-0"/>
-                    <MinusIcon
-                        ClassName="absolute inset-0 size-4 text-muted-foreground opacity-0 transition-opacity duration-200 group-data-[state=open]:opacity-100"/>
-                </div>
-            </div>
-        </AccordionTrigger>
-        <AccordionContent ClassName="p-0">
-            <Collapsible ClassName="space-y-1 border-t border-border bg-accent px-4 py-3">
-                <CollapsibleTrigger class="flex gap-2 font-medium [&[data-state=open]>svg]:rotate-180">
-                    <ChevronDownIcon aria-hidden="true"
-                                     ClassName="mt-1 size-4 shrink-0 stroke-2 opacity-60 transition-transform duration-200"/>
-                    Creating an account
-                </CollapsibleTrigger>
-                <CollapsibleContent
-                    ClassName="overflow-hidden ps-6 text-sm text-muted-foreground transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-                    Sign up with your work email to activate your workspace. Every teammate you invite receives an email
-                    with a link to join, and roles are assigned on their first login.
-                </CollapsibleContent>
-            </Collapsible>
-            <Collapsible ClassName="space-y-1 border-t border-border bg-accent px-4 py-3">
-                <CollapsibleTrigger class="flex gap-2 font-medium [&[data-state=open]>svg]:rotate-180">
-                    <ChevronDownIcon aria-hidden="true"
-                                     ClassName="mt-1 size-4 shrink-0 stroke-2 opacity-60 transition-transform duration-200"/>
-                    Inviting your team
-                </CollapsibleTrigger>
-                <CollapsibleContent
-                    ClassName="overflow-hidden ps-6 text-sm text-muted-foreground transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-                    Open Settings and select Members, then paste up to fifty email addresses at once. Invited members
-                    keep their reserved seat even if they leave and rejoin within thirty days.
-                </CollapsibleContent>
-            </Collapsible>
-        </AccordionContent>
-    </AccordionItem>
+        <h1 class="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl mt-20">
+            Customize your server
+        </h1>
+        <p class="max-w-[42rem] leading-normal text-muted-foreground sm:text-xl sm:leading-8">
+            DisBot is an advanced Discord bot with many modules you can think of.
+            Invite DisBot and start creating more with one Bot.
+        </p>
+        <h3 class="text-center text-md font-semibold text-gray-500 pb-2 mt-5">
+            TRUSTED BY more than @StaticValues.ServerCount servers
+        </h3>
+        <div class="space-x-4">
+            <Button Size="ButtonSize.Lg" ClassName="h-11 px-8 has-[>svg]:px-8 gap-0">
+                <Slot Context="attrs">
+                    <a href="/invite" @attributes="attrs">
+                        <BadgePlusIcon ClassName="mr-2 size-6"/>
+                        Get our Discord Bot
+                    </a>
+                </Slot>
+            </Button>
+            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Lg"
+                    ClassName="h-11 px-8 has-[>svg]:px-8 gap-0 mt-sm-2">
+                <Slot Context="attrs">
+                    <a href="/#features" @attributes="attrs">
+                        <p class="mr-2">
+                            <TelescopeIcon ClassName="size-6"/>
+                        </p>
+                        Let&apos;s Explore DisBot
+                    </a>
+                </Slot>
+            </Button>
+        </div>
+    </div>
+</section>
 
-    <AccordionItem Value="item-2"
-                   ClassName="overflow-hidden border bg-background first:rounded-t-lg last:rounded-b-lg last:border-b">
-        <AccordionTrigger ClassName="group px-4 py-3 hover:no-underline [&>svg]:hidden">
-            <div class="flex w-full items-center justify-between">
-                <span class="text-left">Billing &amp; Plans</span>
-                <div class="relative size-4 shrink-0">
-                    <PlusIcon
-                        ClassName="absolute inset-0 size-4 text-muted-foreground transition-opacity duration-200 group-data-[state=open]:opacity-0"/>
-                    <MinusIcon
-                        ClassName="absolute inset-0 size-4 text-muted-foreground opacity-0 transition-opacity duration-200 group-data-[state=open]:opacity-100"/>
-                </div>
-            </div>
-        </AccordionTrigger>
-        <AccordionContent ClassName="p-0">
-            <Collapsible ClassName="space-y-1 border-t border-border bg-accent px-4 py-3">
-                <CollapsibleTrigger class="flex gap-2 font-medium [&[data-state=open]>svg]:rotate-180">
-                    <ChevronDownIcon aria-hidden="true"
-                                     ClassName="mt-1 size-4 shrink-0 stroke-2 opacity-60 transition-transform duration-200"/>
-                    How billing works
-                </CollapsibleTrigger>
-                <CollapsibleContent
-                    ClassName="overflow-hidden ps-6 text-sm text-muted-foreground transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-                    Plans are billed monthly or annually in advance. You can switch tiers at any time, and the
-                    difference is prorated on your next invoice.
-                </CollapsibleContent>
-            </Collapsible>
-            <Collapsible ClassName="space-y-1 border-t border-border bg-accent px-4 py-3">
-                <CollapsibleTrigger class="flex gap-2 font-medium [&[data-state=open]>svg]:rotate-180">
-                    <ChevronDownIcon aria-hidden="true"
-                                     ClassName="mt-1 size-4 shrink-0 stroke-2 opacity-60 transition-transform duration-200"/>
-                    Payment methods
-                </CollapsibleTrigger>
-                <CollapsibleContent
-                    ClassName="overflow-hidden ps-6 text-sm text-muted-foreground transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-                    We accept all major credit cards, and bank transfer on annual plans. Invoices are available for
-                    download from the billing page at any time.
-                </CollapsibleContent>
-            </Collapsible>
-        </AccordionContent>
-    </AccordionItem>
-
-    <AccordionItem Value="item-3"
-                   ClassName="overflow-hidden border bg-background first:rounded-t-lg last:rounded-b-lg last:border-b">
-        <AccordionTrigger ClassName="group px-4 py-3 hover:no-underline [&>svg]:hidden">
-            <div class="flex w-full items-center justify-between">
-                <span class="text-left">Security</span>
-                <div class="relative size-4 shrink-0">
-                    <PlusIcon
-                        ClassName="absolute inset-0 size-4 text-muted-foreground transition-opacity duration-200 group-data-[state=open]:opacity-0"/>
-                    <MinusIcon
-                        ClassName="absolute inset-0 size-4 text-muted-foreground opacity-0 transition-opacity duration-200 group-data-[state=open]:opacity-100"/>
-                </div>
-            </div>
-        </AccordionTrigger>
-        <AccordionContent ClassName="p-0">
-            <Collapsible ClassName="space-y-1 border-t border-border bg-accent px-4 py-3">
-                <CollapsibleTrigger class="flex gap-2 font-medium [&[data-state=open]>svg]:rotate-180">
-                    <ChevronDownIcon aria-hidden="true"
-                                     ClassName="mt-1 size-4 shrink-0 stroke-2 opacity-60 transition-transform duration-200"/>
-                    Data protection
-                </CollapsibleTrigger>
-                <CollapsibleContent
-                    ClassName="overflow-hidden ps-6 text-sm text-muted-foreground transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-                    All data is encrypted in transit and at rest. Access is limited to authorized personnel, and every
-                    sensitive action is recorded in the audit log.
-                </CollapsibleContent>
-            </Collapsible>
-            <Collapsible ClassName="space-y-1 border-t border-border bg-accent px-4 py-3">
-                <CollapsibleTrigger class="flex gap-2 font-medium [&[data-state=open]>svg]:rotate-180">
-                    <ChevronDownIcon aria-hidden="true"
-                                     ClassName="mt-1 size-4 shrink-0 stroke-2 opacity-60 transition-transform duration-200"/>
-                    Single sign-on
-                </CollapsibleTrigger>
-                <CollapsibleContent
-                    ClassName="overflow-hidden ps-6 text-sm text-muted-foreground transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-                    SAML and OIDC single sign-on are available on the business plan, together with enforced two-factor
-                    authentication for every member.
-                </CollapsibleContent>
-            </Collapsible>
-        </AccordionContent>
-    </AccordionItem>
-
-    <AccordionItem Value="item-4"
-                   ClassName="overflow-hidden border bg-background first:rounded-t-lg last:rounded-b-lg last:border-b">
-        <AccordionTrigger ClassName="group px-4 py-3 hover:no-underline [&>svg]:hidden">
-            <div class="flex w-full items-center justify-between">
-                <span class="text-left">Support</span>
-                <div class="relative size-4 shrink-0">
-                    <PlusIcon
-                        ClassName="absolute inset-0 size-4 text-muted-foreground transition-opacity duration-200 group-data-[state=open]:opacity-0"/>
-                    <MinusIcon
-                        ClassName="absolute inset-0 size-4 text-muted-foreground opacity-0 transition-opacity duration-200 group-data-[state=open]:opacity-100"/>
-                </div>
-            </div>
-        </AccordionTrigger>
-        <AccordionContent ClassName="p-0">
-            <Collapsible ClassName="space-y-1 border-t border-border bg-accent px-4 py-3">
-                <CollapsibleTrigger class="flex gap-2 font-medium [&[data-state=open]>svg]:rotate-180">
-                    <ChevronDownIcon aria-hidden="true"
-                                     ClassName="mt-1 size-4 shrink-0 stroke-2 opacity-60 transition-transform duration-200"/>
-                    Contacting support
-                </CollapsibleTrigger>
-                <CollapsibleContent
-                    ClassName="overflow-hidden ps-6 text-sm text-muted-foreground transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-                    Open a ticket from the help center and our team replies within one business day. Priority support
-                    with a guaranteed response time is included on the enterprise plan.
-                </CollapsibleContent>
-            </Collapsible>
-            <Collapsible ClassName="space-y-1 border-t border-border bg-accent px-4 py-3">
-                <CollapsibleTrigger class="flex gap-2 font-medium [&[data-state=open]>svg]:rotate-180">
-                    <ChevronDownIcon aria-hidden="true"
-                                     ClassName="mt-1 size-4 shrink-0 stroke-2 opacity-60 transition-transform duration-200"/>
-                    System status
-                </CollapsibleTrigger>
-                <CollapsibleContent
-                    ClassName="overflow-hidden ps-6 text-sm text-muted-foreground transition-all data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-                    Live infrastructure metrics and incident history are published on the status page, with optional
-                    email and webhook subscriptions for downtime alerts.
-                </CollapsibleContent>
-            </Collapsible>
-        </AccordionContent>
-    </AccordionItem>
-</Accordion>
+<section id="features"
+         class="container space-y-6 bg-slate-50 py-8 dark:bg-transparent md:py-12 lg:py-10">
+    <div class="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
+        <h3 class="text-center text-sm font-semibold text-gray-500 pb-2">
+            FEATURES
+        </h3>
+    </div>
+    <BentoFeatures/>
+</section>
+<section id="open-source" class="container py-8 md:py-12 lg:py-24">
+    <div class="mx-auto flex max-w-[58rem] flex-col items-center justify-center gap-4 text-center">
+        <h2 class="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl">
+            Why are you waiting
+        </h2>
+        <div class="max-w-[85%] leading-normal text-muted-foreground sm:text-lg sm:leading-7">
+            <p class="mb-5">
+                Start using DisBot today and experience the power of a fully
+                customizable Discord bot
+            </p>
+            <a href="/invite"
+               class="no-underline border-2 rounded-md p-2 hover:bg-muted transition-all duration-300 inline-flex items-center justify-center">
+                <BadgePlusIcon ClassName="inline-block mr-2"/>
+                Invite DisBot to your server
+            </a>
+        </div>
+    </div>
+</section>

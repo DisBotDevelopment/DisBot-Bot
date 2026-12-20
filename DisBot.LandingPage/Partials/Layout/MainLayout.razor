@@ -1,7 +1,32 @@
 ﻿@using ShadcnBlazor.Portals
 @inherits LayoutComponentBase
 
-@Body
+<header
+    class="h-16 container sticky top-0 z-50 w-full bg-background/95 backdrop-blur-sm supports-[backdrop-filter]:bg-background/60">
+    <div class="flex h-16 items-center justify-between py-6 w-full">
+        <MobileNav/>
+        <MainNav/>
+        <nav>
+            <div class="md:flex">
+                <div class="flex gap-4">
+                    <ModeToggle/>
+                    <Button Variant="ButtonVariant.Secondary" Size="ButtonSize.Sm" ClassName="h-9 px-4 gap-0">
+                        <Slot>
+                            <a href="/dashboard">
+                                Dashboard
+                                <Badge ClassName="ml-2 px-2.5 font-semibold">Beta</Badge>
+                            </a>
+                        </Slot>
+                    </Button>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main class="flex-1">@Body</main>
+
+<SiteFooter/>
 
 <div id="blazor-error-ui" data-nosnippet>
     An unhandled error has occurred.
@@ -9,4 +34,4 @@
     <span class="dismiss">🗙</span>
 </div>
 
-<PortalOutlet />
+<PortalOutlet/>

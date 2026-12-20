@@ -1,0 +1,24 @@
+@* Port of the redirects from next.config.js *@
+@page "/discord"
+@page "/invite"
+@page "/dashboard"
+@page "/docs"
+@inject NavigationManager Navigation
+
+@code {
+    private static readonly Dictionary<string, string> Targets = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["discord"] = "https://discord.gg/VYYQxGS6Eg",
+        ["invite"] = "https://discord.com/discovery/applications/1063079377975377960",
+        ["dashboard"] = "https://dashboard.disbot.app",
+        ["docs"] = "https://docs.disbot.app"
+    };
+
+    protected override void OnInitialized()
+    {
+        var path = Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0].Trim('/');
+
+        if (Targets.TryGetValue(path, out var target))
+            Navigation.NavigateTo(target, forceLoad: true);
+    }
+}

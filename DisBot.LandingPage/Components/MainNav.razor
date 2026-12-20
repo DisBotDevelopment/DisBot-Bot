@@ -1,0 +1,193 @@
+@* Port of components/main-nav.tsx *@
+<nav class="w-full shadow-xs z-50">
+    <div class="flex items-center justify-between px-4 py-3 lg:py-5">
+        @* Logo & Status *@
+        <div class="flex items-center gap-2">
+            <a href="/"
+               class="flex items-center gap-2"
+               @onclick="HandleMenuLinkClick">
+                <DisBotLogo/>
+                <span class="font-bold hidden sm:block">DisBot</span>
+            </a>
+        </div>
+        @* Hamburger Button *@
+        <button class="lg:hidden p-2"
+                aria-label="Menü öffnen"
+                @onclick="() => _mobileMenuOpen = !_mobileMenuOpen">
+            <div class="flex items-center justify-center w-10 h-10 rounded-md hover:bg-muted transition-colors ml-10">
+                @if (_mobileMenuOpen)
+                {
+                    <XIcon Size="28"/>
+                }
+                else
+                {
+                    <MenuIcon Size="28"/>
+                }
+            </div>
+        </button>
+        @* Desktop Navigation *@
+        <div class="hidden lg:block ml-6">
+            <NavigationMenu>
+                <NavigationMenuList ClassName="flex gap-2">
+                    <NavigationMenuItem>
+                        <NavigationMenuTrigger ClassName="bg-transparent">
+                            Getting started
+                        </NavigationMenuTrigger>
+                        <NavigationMenuContent>
+                            <ul class="grid gap-1 p-4 md:w-[400px] lg:w-[500px]">
+                                <li>
+                                    <NavigationMenuLink>
+                                        <Slot Context="attrs">
+                                            <a @attributes="attrs"
+                                               class="flex h-full w-full select-none flex-col justify-end rounded-md bg-linear-to-b from-muted/50 to-muted p-6 no-underline outline-hidden focus:shadow-md"
+                                               href="https://docs.disbot.app"
+                                               target="_blank">
+                                                <div class="mb-5 mt-4 text-lg font-medium inline-flex items-center">
+                                                    <CircleQuestionMarkIcon Size="50"/>
+                                                    <p class="ml-5">Docs</p>
+                                                </div>
+                                                <p class="text-sm leading-tight text-muted-foreground">
+                                                    Get started with DisBot and read our introductions
+                                                </p>
+                                            </a>
+                                        </Slot>
+                                    </NavigationMenuLink>
+                                </li>
+                                <li>
+                                    <NavigationMenuLink>
+                                        <Slot Context="attrs">
+                                            <a @attributes="attrs"
+                                               class="flex h-full w-full select-none flex-col justify-end rounded-md bg-linear-to-b from-muted/50 to-muted p-6 no-underline outline-hidden focus:shadow-md"
+                                               href="/discord"
+                                               target="_blank">
+                                                <div class="mb-5 mt-4 text-lg font-medium inline-flex items-center">
+                                                    <DiscordIcon/>
+                                                    <p class="ml-5">Support Discord</p>
+                                                </div>
+                                                <p class="text-sm leading-tight text-muted-foreground">
+                                                    Join our Discord to get better experience and
+                                                    support from our Team
+                                                </p>
+                                            </a>
+                                        </Slot>
+                                    </NavigationMenuLink>
+                                </li>
+                                <li>
+                                    <NavigationMenuLink>
+                                        <Slot Context="attrs">
+                                            <a @attributes="attrs"
+                                               class="flex h-full w-full select-none flex-col justify-end rounded-md bg-linear-to-b from-muted/50 to-muted p-6 no-underline outline-hidden focus:shadow-md"
+                                               href="/invite"
+                                               target="_blank">
+                                                <div class="mb-5 mt-4 text-lg font-medium inline-flex items-center">
+                                                    <DisBotLogo/>
+                                                    <p class="ml-5">Invite DisBot</p>
+                                                </div>
+                                                <p class="text-sm leading-tight text-muted-foreground">
+                                                    Invite DisBot to your server and start using it for
+                                                    free
+                                                </p>
+                                            </a>
+                                        </Slot>
+                                    </NavigationMenuLink>
+                                </li>
+                            </ul>
+                        </NavigationMenuContent>
+                    </NavigationMenuItem>
+                    <NavigationMenuItem ClassName="bg-transparent px-4 py-2 hover:underline">
+                        <a href="/#features">
+                            Features
+                        </a>
+                    </NavigationMenuItem>
+                    <NavigationMenuItem ClassName="flex flex-col bg-transparent px-4 py-2 hover:underline items-center">
+                        <a href="/discovery">
+                            Discovery
+                            <span>
+                                <Badge
+                                    ClassName="ml-1 px-2.5 font-semibold bg-linear-to-r from-pink-500 via-purple-500 to-indigo-500 no-underline">
+                                    EARLY ACCESS
+                                </Badge>
+                            </span>
+                        </a>
+                    </NavigationMenuItem>
+                    <NavigationMenuItem ClassName="bg-transparent px-4 py-2 hover:underline">
+                        <a href="/blog">
+                            Blog
+                        </a>
+                    </NavigationMenuItem>
+                    <NavigationMenuItem ClassName="bg-transparent px-4 py-2 hover:underline">
+                        <a href="/about">
+                            About
+                        </a>
+                    </NavigationMenuItem>
+                </NavigationMenuList>
+            </NavigationMenu>
+        </div>
+    </div>
+    @* Mobile Navigation *@
+    @if (_mobileMenuOpen)
+    {
+        <div class="lg:hidden bg-black border-t shadow-md absolute left-0 top-16 w-full animate-fade-in z-40">
+            <div class="flex flex-col gap-2 px-4 py-4">
+                <a href="/#features"
+                   @onclick="HandleMenuLinkClick"
+                   class="py-2 font-medium hover:underline">
+                    Features
+                </a>
+                <a href="/ultra"
+                   @onclick="HandleMenuLinkClick"
+                   class="py-2 font-medium hover:underline flex items-center">
+                    Ultra
+                    <Badge ClassName="ml-2 px-2.5 font-semibold">SOON™</Badge>
+                </a>
+                <a href="/blog"
+                   @onclick="HandleMenuLinkClick"
+                   class="py-2 font-medium hover:underline">
+                    Blog
+                </a>
+                <a href="/about"
+                   @onclick="HandleMenuLinkClick"
+                   class="py-2 font-medium hover:underline">
+                    About
+                </a>
+                @* Getting Started Dropdown als einfache Links *@
+                <div class="border-t mt-2 pt-2">
+                    <a href="https://docs.disbot.app"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       @onclick="HandleMenuLinkClick"
+                       class="flex items-center gap-2 py-2 hover:underline">
+                        <CircleQuestionMarkIcon Size="50"/>
+                        Docs
+                    </a>
+                    <a href="/discord"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       @onclick="HandleMenuLinkClick"
+                       class="flex items-center gap-2 py-2 hover:underline">
+                        <DiscordIcon/>
+                        Support Discord
+                    </a>
+                    <a href="/invite"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       @onclick="HandleMenuLinkClick"
+                       class="flex items-center gap-2 py-2 hover:underline">
+                        <DisBotLogo/>
+                        Invite DisBot
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</nav>
+
+@code {
+    private bool _mobileMenuOpen;
+
+    private void HandleMenuLinkClick()
+    {
+        _mobileMenuOpen = false;
+    }
+
+}

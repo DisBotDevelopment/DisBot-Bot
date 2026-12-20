@@ -12,6 +12,132 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Theme colors of the former Next.js website (globals.css) */
+:root {
+    --background: hsl(0 0% 100%);
+    --foreground: hsl(240 10% 3.9%);
+    --card: hsl(0 0% 100%);
+    --card-foreground: hsl(240 10% 3.9%);
+    --popover: hsl(0 0% 100%);
+    --popover-foreground: hsl(240 10% 3.9%);
+    --primary: hsl(240 5.9% 10%);
+    --primary-foreground: hsl(0 0% 98%);
+    --secondary: hsl(240 4.8% 95.9%);
+    --secondary-foreground: hsl(240 5.9% 10%);
+    --muted: hsl(240 4.8% 95.9%);
+    --muted-foreground: hsl(240 3.8% 46.1%);
+    --accent: hsl(240 4.8% 95.9%);
+    --accent-foreground: hsl(240 5.9% 10%);
+    --destructive: hsl(0 84.2% 60.2%);
+    --destructive-foreground: hsl(0 0% 98%);
+    --border: hsl(240 5.9% 90%);
+    --input: hsl(240 5.9% 90%);
+    --ring: hsl(240 5.9% 10%);
+    --radius: 0.75rem;
+}
+
+.dark {
+    --background: hsl(240 10% 3.9%);
+    --foreground: hsl(0 0% 98%);
+    --card: hsl(240 10% 3.9%);
+    --card-foreground: hsl(0 0% 98%);
+    --popover: hsl(240 10% 3.9%);
+    --popover-foreground: hsl(0 0% 98%);
+    --primary: hsl(0 0% 98%);
+    --primary-foreground: hsl(240 5.9% 10%);
+    --secondary: hsl(240 3.7% 15.9%);
+    --secondary-foreground: hsl(0 0% 98%);
+    --muted: hsl(240 3.7% 15.9%);
+    --muted-foreground: hsl(240 5% 64.9%);
+    --accent: hsl(240 3.7% 15.9%);
+    --accent-foreground: hsl(0 0% 98%);
+    --destructive: hsl(0 62.8% 30.6%);
+    --destructive-foreground: hsl(0 0% 98%);
+    --border: hsl(240 3.7% 15.9%);
+    --input: hsl(240 3.7% 15.9%);
+    --ring: hsl(240 4.9% 83.9%);
+}
+
+@theme inline {
+    /* Tailwind v3 default of the former website (rounded-xl was not bound to --radius) */
+    --radius-xl: 0.75rem;
+}
+
+/* Tailwind v3 container config of the former website (center, padding 2rem, 2xl = 1400px) */
+@utility container {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 2rem;
+
+    @media (width >= 40rem) {
+        max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+        max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+        max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+        max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+        max-width: 1400px;
+    }
+}
+
+/* magicui shine-border */
+@keyframes shine-pulse {
+    0% {
+        background-position: 0% 0%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    to {
+        background-position: 0% 0%;
+    }
+}
+
+/* magicui shiny-button (framer-motion animation recreated in CSS) */
+@property --x {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 100%;
+}
+
+@keyframes shiny-x {
+    0% {
+        --x: 100%;
+    }
+    70% {
+        --x: -100%;
+    }
+    100% {
+        --x: -100%;
+    }
+}
+
+@keyframes shiny-scale {
+    from {
+        scale: 0.8;
+    }
+    to {
+        scale: 1;
+    }
+}
+
+.shiny-button {
+    animation: shiny-x 3s ease-in-out infinite, shiny-scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (max-width: 639px) {
+    .mt-sm-2 {
+        margin-top: 0.5rem;
+        max-width: 150px;
+    }
+}
+
 #blazor-error-ui {
     display: none;
 }
@@ -23,5 +149,11 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+
+    /* Tailwind v3 preflight behaviour the former website relied on */
+    button,
+    [role="button"] {
+        cursor: pointer;
     }
 }

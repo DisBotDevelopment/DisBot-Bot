@@ -1,0 +1,45 @@
+@* Port of components/toggle.tsx *@
+@inject IJSRuntime JS
+
+<DropdownMenu>
+    <DropdownMenuTrigger>
+        <Slot Context="attrs">
+            <Button Variant="ButtonVariant.Outline" Size="ButtonSize.Icon" ClassName="size-10"
+                    onclick="@attrs["onclick"]">
+                <SunIcon
+                    ClassName="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0"/>
+                <MoonIcon
+                    ClassName="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100"/>
+                <span class="sr-only">Toggle theme</span>
+            </Button>
+        </Slot>
+    </DropdownMenuTrigger>
+    <DropdownMenuContent Align="PositionAlignment.End">
+        <DropdownMenuItem OnClick="@(() => SetThemeAsync("light"))">
+            Light
+        </DropdownMenuItem>
+        <DropdownMenuItem OnClick="@(() => SetThemeAsync("dark"))">
+            Dark
+        </DropdownMenuItem>
+        <DropdownMenuItem OnClick="@(() => SetThemeAsync("system"))">
+            System
+        </DropdownMenuItem>
+    </DropdownMenuContent>
+</DropdownMenu>
+
+@code {
+
+    private async Task SetThemeAsync(string theme)
+    {
+        try
+        {
+            var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/theme.js");
+            await module.InvokeVoidAsync("setTheme", theme);
+        }
+        catch (JSDisconnectedException)
+        {
+            // Circuit is gone, nothing to update
+        }
+    }
+
+}

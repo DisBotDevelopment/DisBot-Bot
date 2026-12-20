@@ -1,0 +1,20 @@
+@* Port of components/magicui/shine-border.tsx *@
+<div style="--border-radius: @(BorderRadius)px"
+     class="@Cn("relative grid min-h-[60px] w-fit min-w-[300px] place-items-center rounded-(--border-radius) bg-white p-3 text-black dark:bg-black dark:text-white", ClassName)">
+    <div style="--border-width: @(BorderWidth)px; --border-radius: @(BorderRadius)px; --border-radius-child: @(BorderRadius * 0.2)px; --shine-pulse-duration: @(Duration)s; --mask-linear-gradient: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); --background-radial-gradient: radial-gradient(transparent,transparent, @string.Join(",", Color),transparent,transparent)"
+         class="before:absolute before:inset-[0] before:aspect-square before:h-full before:w-full before:rounded-(--border-radius) before:p-(--border-width) before:will-change-[background-position] before:content-[''] before:[-webkit-mask-composite:xor]! before:[mask-composite:exclude]! before:[background-image:var(--background-radial-gradient)] before:[background-size:300%_300%] before:[mask:var(--mask-linear-gradient)] motion-safe:before:animate-[shine-pulse_var(--shine-pulse-duration)_infinite_linear]"></div>
+    <div class="z-[1] h-full w-full rounded-(--border-radius-child)">
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    [Parameter] public int BorderRadius { get; set; } = 50;
+    [Parameter] public double BorderWidth { get; set; } = 1.2;
+    [Parameter] public int Duration { get; set; } = 14;
+    [Parameter] public string[] Color { get; set; } = ["#fff"];
+    [Parameter] public string? ClassName { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private static string Cn(params string?[] classes) => string.Join(" ", classes.Where(c => !string.IsNullOrWhiteSpace(c)));
+}

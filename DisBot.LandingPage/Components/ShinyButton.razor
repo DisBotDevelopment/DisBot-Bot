@@ -1,0 +1,13 @@
+@* Port of components/magicui/shiny-button.tsx (framer-motion animation recreated in CSS, see Styles/styles.css) *@
+<button class="shiny-button relative rounded-lg px-8 py-3.5 font-medium backdrop-blur-xl transition-[box-shadow] duration-300 ease-in-out hover:shadow-sm active:scale-95 dark:bg-[radial-gradient(circle_at_50%_0%,color-mix(in_oklab,var(--primary)_10%,transparent)_0%,transparent_60%)] dark:hover:shadow-[0_0_20px_color-mix(in_oklab,var(--primary)_10%,transparent)]">
+    <span class="font-bold relative block h-full w-full text-sm uppercase tracking-wide text-[rgb(0,0,0,65%)] dark:font-bold dark:text-[rgb(255,255,255,90%)]"
+          style="mask-image: linear-gradient(-75deg, var(--primary) calc(var(--x) + 20%), transparent calc(var(--x) + 30%), var(--primary) calc(var(--x) + 100%))">
+        @Text
+    </span>
+    <span style="mask: linear-gradient(rgb(0,0,0), rgb(0,0,0)) content-box, linear-gradient(rgb(0,0,0), rgb(0,0,0)); mask-composite: exclude"
+          class="absolute inset-0 z-10 block rounded-[inherit] bg-[linear-gradient(-75deg,color-mix(in_oklab,var(--primary)_10%,transparent)_calc(var(--x)+20%),color-mix(in_oklab,var(--primary)_50%,transparent)_calc(var(--x)+25%),color-mix(in_oklab,var(--primary)_10%,transparent)_calc(var(--x)+100%))] p-px"></span>
+</button>
+
+@code {
+    [Parameter] public string Text { get; set; } = "shiny-button";
+}
