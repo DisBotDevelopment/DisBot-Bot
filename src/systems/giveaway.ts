@@ -12,13 +12,21 @@ import {convertToEmojiToPng} from "../helper/emojis.js";
 import {ExtendedClient} from "../types/ExtendedClient.js";
 import {database} from "../main/database.js";
 import {replacePlaceholders} from "../main/placeholder.js";
+import {Logger} from "../main/logger.js";
 
 export async function giveaway(client: ExtendedClient) {
 
-    const data = await database.giveaways.findMany();
+    const data = await database.giveaways.findMany({
+        where: {
+            Ended: false,
+            Paused: false,
+            ChannelId: {not: null}
+        }
+    });
 
     if (!data) return;
     for (const giveaway1 of data) {
+        let claimed = false;
         try {
 
             if (!giveaway1.ChannelId) continue
@@ -32,9 +40,6 @@ export async function giveaway(client: ExtendedClient) {
             const message = await channel.messages.fetch(giveaway1.MessageId as string)
             if (!message) continue;
 
-            if (giveaway1.Paused) continue;
-            if (giveaway1.Ended) continue;
-
             const duration = ms(giveaway1.Time as ms.StringValue)
             const createdAt = giveaway1.CreatedAt
             const endTime = moment(createdAt).add(duration, "milliseconds").toDate()
@@ -44,17 +49,53 @@ export async function giveaway(client: ExtendedClient) {
             const now = new Date()
             if (now >= endTime) {
 
-                const doneWinners: string[] = [];
+                if (!client.user) continue;
 
-                const shuffled = giveaway1.Entrys
-                    .filter(entry => entry)
-                    .sort(() => Math.random() - 0.5);
+                // Load before claiming, so a failed request here is simply retried on the next tick
+                const emoji = await convertToEmojiToPng("giveaway");
 
-                const winnersCount = giveaway1.Winners ?? 1;
+                // Claim the giveaway atomically BEFORE sending anything. Only one tick / shard / process
+                // gets count === 1, everyone else skips, so the winner message is sent only once.
+                const claim = await database.giveaways.updateMany({
+                    where: {
+                        UUID: giveaway1.UUID,
+                        Ended: false,
+                        Paused: false
+                    },
+                    data: {
+                        Ended: true,
+                        EndedAt: new Date(),
+                        EndedBy: "System"
+                    }
+                })
+                if (claim.count !== 1) continue;
+                claimed = true;
 
-                for (let i = 0; i < winnersCount && i < shuffled.length; i++) {
-                    doneWinners.push(shuffled[i]);
+                // Reload, someone could have entered or left since findMany
+                const current = await database.giveaways.findUnique({
+                    where: {
+                        UUID: giveaway1.UUID
+                    }
+                })
+                const entrys = [...new Set((current ?? giveaway1).Entrys.filter(entry => entry))];
+
+                // Fisher-Yates shuffle
+                for (let i = entrys.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [entrys[i], entrys[j]] = [entrys[j], entrys[i]];
                 }
+                const doneWinners = entrys.slice(0, giveaway1.Winners ?? 1);
+
+                await database.giveaways.update({
+                    where: {
+                        UUID: giveaway1.UUID
+                    },
+                    data: {
+                        WinnerIds: {
+                            set: doneWinners
+                        }
+                    }
+                })
 
                 const placeholderType = {
                     giveaway: {
@@ -66,12 +107,11 @@ export async function giveaway(client: ExtendedClient) {
                         requirements: giveaway1.Requirements[0] ? `<@&${giveaway1.Requirements[0]}>` : "No requirements",
                         hostedBy: `<@${giveaway1.HostedBy}>`,
                         duration: `<t:${timeStamp}:R>`,
-                        entrys: giveaway1.Entrys ? giveaway1.Entrys.length.toString() : "N/A"
+                        entrys: entrys.length.toString()
                     }
                 }
                 const gMessage = replacePlaceholders(giveaway1.Content ?? "", placeholderType)
 
-                if (!client.user) continue;
                 await message.edit({
                     components: [
                         new ContainerBuilder().addTextDisplayComponents(
@@ -88,35 +128,14 @@ export async function giveaway(client: ExtendedClient) {
 
                     ],
                     flags: MessageFlags.IsComponentsV2,
-                })
-
-                await database.giveaways.update(
-                    {
-                        where: {
-                            UUID: giveaway1.UUID
-                        },
-                        data: {
-                            Ended: true,
-                            EndedAt: new Date(),
-                            EndedBy: "System",
-                            WinnerIds: {
-                                set: doneWinners
-                            }
-                        }
-                    })
-
-                const endedBy = await database.giveaways.findFirst({
-                    where: {
-                        UUID: giveaway1.UUID
-                    }
-                })
+                }).catch((e) => Logger.error(`Giveaway ${giveaway1.UUID}: could not edit message: ${e}`))
 
                 const endedMsg = await message.reply({
-                    content: `## ${await convertToEmojiToPng("giveaway")} **Giveaway Winners** \n\n` +
+                    content: `## ${emoji} **Giveaway Winners** \n\n` +
                         `**Winners:** \n` +
                         `${doneWinners.map((winner) => `<@${winner}>`).join(", ") || "No winners"}` +
                         `\n> **Giveaway ended at:** <t:${timeStamp}:F>` +
-                        `\n> **Giveaway ended by:** ${endedBy?.EndedBy == "System" ? client.user.tag : `<@${giveaway1.EndedBy}>`}`,
+                        `\n> **Giveaway ended by:** ${client.user.tag}`,
                     allowedMentions: {users: doneWinners},
                     embeds: [],
                     components: [],
@@ -135,7 +154,7 @@ export async function giveaway(client: ExtendedClient) {
 
             }
         } catch (e) {
-
+            if (claimed) Logger.error(`Giveaway ${giveaway1.UUID} failed: ${e}`)
         }
     }
 }
